@@ -109,6 +109,11 @@ assistant_interview.md            the three architects' original answers (French
 
 ## Limits and roadmap
 
-- Only the Qwen chat export format is parsed today; OpenCode `export` is the next input.
+- **Next: an OpenCode plugin.** Tools (or commands) for any agent:
+  - `init_scribe(ROLE)` — creates a new SCRIBE session for the role (ARCHI, CHEF…), or updates the existing one with the caller's session, and loads that role's transcript;
+  - `ask_scribe(question)` — first sync the new messages into the role's SCRIBE session (incremental, from the last synced message), then return an answer whose citations the plugin has checked with the verifier;
+  - `handover(ROLE)` — have SCRIBE write a cited handover for the role's successor.
+  Built on the verified OpenCode export API; calls to SCRIBE are deferred so the frontier agent is never blocked.
+- Only the Qwen chat export format is parsed today; OpenCode `export` is the next input (prerequisite for the plugin).
 - Context manipulation inside OpenCode (pinning invariants via `instructions/entries`, custom compaction summaries written by Savant via the `compaction` hook) was inventoried but not built: see `INVENTAIRE_CONTEXTE_SESSION.md`.
 - Verification is lexical: it proves a quote exists where it is cited, not that the conclusion drawn from it is right. The reasoning stays with the frontier agent and the human.
