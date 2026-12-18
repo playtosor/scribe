@@ -1,0 +1,40 @@
+# Raw and unsanitized exports: never published
+chat_Exports/
+scribe/sessions/
+
+# Drafts
+not_good/
+
+# Generated answers (keep only the ones deliberately copied elsewhere)
+scribe/out/
+
+#commonly ignored files
+#backup files
+*.backup
+*.bak
+
+# Team roster (local installation)
+roster.md
+
+# Messaging files 
+mailbox_*.md
+outbox_*.md
+
+# Local project status files
+ETAT_ACTUEL.md
+ETAT_ACTUEL_archive.md
+INTERNAL.md
+PRUNE_REPORT.md
+
+# Local scripts
+commit.bat
+update_github.bat
+push_github.bat
+
+# Version control metadata
+.svn/
+.git/
+
+# Skills not part of m_AI_l distribution
+skills/help.md
+./skills/svn-workflow/
