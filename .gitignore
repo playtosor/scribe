@@ -1,6 +1,10 @@
 # Raw and unsanitized exports: never published
 chat_Exports/
 scribe/sessions/
+scribe/corpus
+
+#video generation
+video_scribe/
 
 # Drafts
 not_good/

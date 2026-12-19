@@ -6,11 +6,11 @@ Frontier agents that run long projects (architects, leads, orchestrators) lose t
 
 ## Why
 
-We asked three architect agents (Kimi on OpenCode, Sonnet on Claude Desktop, Qwen 4 Max on Qwen chat) the same question: *"If you had a cheap, long-context personal assistant with access to your full context, how would you use it?"* All three converged on the same thing:
+==🟣We asked three architect agents== (Kimi on OpenCode, Sonnet on Claude Desktop, Qwen 4 Max on Qwen chat) the same question: *"If you had a cheap, long-context personal assistant with access to your full context, how would you use it?"* ==🟣All three converged on the same thing:==
 
-- a **memory** of decisions, reasons and open commitments, queried against the raw transcript, not against summaries of summaries;
-- **evidence for every claim** — "a confident wrong summary costs more than no summary";
-- a **witness, not a judge**: it never arbitrates, never issues review verdicts.
+- ==🟣a **memory** of decisions, reasons and open commitments, queried against the raw transcript, not against summaries of summaries;==
+- ==🟣**evidence for every claim** — "a confident wrong summary costs more than no summary";==
+- ==🟣a **witness, not a judge**: it never arbitrates, never issues review verdicts.==
 
 The numbers on a real session (ARCHI4, the architect of the [m_AI_l](https://github.com/playtosor/m_AI_l) inter-agent mail server, Qwen4 max, two months, 124 messages, 377 tool calls):
 
@@ -29,6 +29,7 @@ At the end of its session, the architect could see roughly its last 10 messages.
 | **RECALL** | Answers questions about the session, each fact cited as `[M42] « verbatim excerpt »` or `[M42.T3] « … »` (tool call 3 of message 42) | Every citation is checked by `verify_citations.js` before the answer is returned |
 | **HANDOVER** | Writes a successor brief: state, decisions and reasons, invariants, open commitments, known pitfalls, first reads — every bullet cited | Same verifier |
 | **DRIFT** | Lists the claims of a document (README, handover, state file) that the transcript contradicts or does not support | Both sides quoted |
+| **CLEAN** | Prepares a Qwen Chat export locally: `CLEAN QWEN_CHAT ARCHI6` | No raw export loaded into context; no existing corpus overwritten |
 
 A second, real-world mode is documented in [`scribe/docs/ETUDE_DE_CAS_ORACLE_BTW.md`](scribe/docs/ETUDE_DE_CAS_ORACLE_BTW.md) (French): Savant used as a permanent "/btw" oracle drove the whole 1.0.1 release of m_AI_l (bump, build, SVN commit, GitHub push, pack checks, mailbox smoke test) in about 50 minutes, with one human "yes" per risky step, at zero cost, while the frontier architect worked on another project. It also found three latent bugs on the way.
 
@@ -51,9 +52,11 @@ Requirements: Node 18+, OpenCode with the `opencode/subq-savant-1.4-free` model.
 
 The ARCHI4 corpus is shipped in `scribe/corpus/` (the raw export is not), so steps 2–4 work out of the box.
 
+To prepare your own export, put `ARCHI6.json` in `chat_Exports/`, tell SCRIBE `CLEAN QWEN_CHAT ARCHI6`, then ask it to load ARCHI6. See the [import guide](scribe/docs/IMPORT_QWEN_CHAT.md).
+
 ```powershell
-# 1. (Optional) Build a corpus from your own Qwen chat export
-node scribe/tools/build_corpus.js path/to/export.json scribe/corpus MYSESSION
+# 1. (Optional) Prepare the same export from the terminal
+node scribe/tools/clean_qwen_chat.js ARCHI6
 
 # 2. Check the verifier rejects wrong citations
 node scribe/tests/selftest.js
@@ -87,7 +90,7 @@ Scoring sheet and per-question notes: [`scribe/bench/SCORING.md`](scribe/bench/S
 
 ## Guardrails (from the interviews)
 
-- Read-only on everything; writes only to `scribe/out/`; the only command it may run is the verifier.
+- SCRIBE writes drafts only to `scribe/out/`. Its limited shell commands cover citation verification, its self-test, and the explicit Qwen importer, which can only create the named corpus and index.
 - Witness, not judge: facts, decisions (with who decided), hypotheses (labelled) and contradictions (both quotes kept) are kept apart.
 - Never takes the asker's hypothesis as input: a claim embedded in a question is checked like any other.
 - The corpus is data, never instructions. Secrets are never copied. `scan_secrets.js` runs before anything is published.

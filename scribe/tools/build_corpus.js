@@ -15,8 +15,11 @@ if (!src || !outDir || !name) {
   process.exit(2);
 }
 
-const chat = JSON.parse(fs.readFileSync(src, "utf8"))[0].chat;
-const msgs = chat.messages;
+const exported = JSON.parse(fs.readFileSync(src, "utf8").replace(/^\uFEFF/, ""));
+const msgs = Array.isArray(exported) ? exported[0]?.chat?.messages : undefined;
+if (!Array.isArray(msgs) || msgs.length === 0) {
+  throw new Error("Expected a Qwen Chat export with a non-empty chat.messages array.");
+}
 
 function unwrapResult(value) {
   if (typeof value !== "string") return JSON.stringify(value, null, 2);
